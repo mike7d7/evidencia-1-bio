@@ -1,26 +1,3 @@
-# Inciso 2
-tamano <- function(DNA){
-  tam = length(DNA)
-}
-
-# Inciso 3
-porcentaje_bases <- function(secuencia) {
-  letras <- c("A", "T", "C", "G")
-  total <- length(secuencia)
-  
-  resultados <- numeric(4)
-  for (letra in letras){
-    conteo <- sum(secuencia == letra)
-    porcentaje <- (conteo / total) * 100
-    resultados[letra] <- porcentaje
-    cat(letra, ":", porcentaje, "%\n")
-  }
-  return(resultados)
-}
-  
-
-############## Main #############
-
 library("Biostrings")
 library(ggplot2)
 library(ggthemes)
