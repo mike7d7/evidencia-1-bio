@@ -123,7 +123,7 @@ ggplot(df_all, aes(x = dataset, y = (G + C), fill = dataset)) +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5))
 
 # Inciso 5
-n <- 10
+n <- 30
 dna_head <- substr(df_all$dna, 1, n)
 dna_tail <- substr(df_all$dna, nchar(df_all$dna) - n + 1, nchar(df_all$dna))
 
@@ -137,6 +137,6 @@ inv_line <- paste0(inv_head, "...", inv_tail)
 # print each row as two lines
 for (i in seq_along(dna_line)) {
   cat(df_all$dataset[i], "\n")
-  cat(dna_line[i], "\n")
-  cat(inv_line[i], "\n\n")
+  cat(" Original:", dna_line[i], "\n")
+  cat("Invertido:", inv_line[i], "\n\n")
 }
