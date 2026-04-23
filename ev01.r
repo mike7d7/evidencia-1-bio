@@ -64,12 +64,24 @@ df_list <- lapply(files, get_base_df)
 
 # combine into one dataframe
 df_all <- do.call(rbind, df_list)
-# df_all$base <- factor(df_all$base, levels = c("A", "C", "G", "T", "other"))
 
 ds_theme_set()
 
 library(ggplot2)
+# Inciso 2
+ggplot(df_all, aes(x = dataset, y = (nchar(dna)), fill = dataset)) +
+  geom_col(position = "dodge") +
+  theme_minimal() +
+  labs(
+    x = "Variante del virus",
+    y = "Longitud de secuencia",
+    title = "Longitudes de secuencia de ADN"
+  ) +
+  coord_cartesian(ylim = c(29650, 29950)) +
+  theme_economist() +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5))
 
+# Inciso 3
 a_graph <- ggplot(df_all, aes(x = dataset, y = A, fill = dataset)) +
   geom_col(position = "dodge") +
   theme_minimal() +
